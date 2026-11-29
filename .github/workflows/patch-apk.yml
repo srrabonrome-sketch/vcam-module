@@ -1,0 +1,56 @@
+name: Patch Target APK with VCam
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_apk_url:
+        description: 'Direct download URL to the target APK you want to patch'
+        required: true
+        type: string
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build VCam Module APK
+        run: gradle :app:assembleDebug --no-daemon
+
+      - name: Download LSPatch CLI and Target APK
+        run: |
+          mkdir -p work
+          LSPATCH_URL=$(curl -s https://api.github.com/repos/JingMatrix/LSPatch/releases/latest \
+            | grep -oE 'https://[^"]+lspatch\.jar' | head -n 1)
+          if [ -z "$LSPATCH_URL" ]; then
+            echo "Could not find lspatch.jar in latest JingMatrix/LSPatch release"
+            exit 1
+          fi
+          curl -L "$LSPATCH_URL" -o work/lspatch.jar
+          curl -L "${{ inputs.target_apk_url }}" -o work/target.apk
+
+      - name: Patch Target APK with VCam Module
+        run: |
+          mkdir -p work/out
+          java -jar work/lspatch.jar work/target.apk \
+            -m app/build/outputs/apk/debug/app-debug.apk \
+            -o work/out
+
+      - name: Upload Patched APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Patched-VCam-APK
+          path: work/out/*.apk
