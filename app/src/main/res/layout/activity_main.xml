@@ -116,12 +116,26 @@
             app:cardCornerRadius="12dp"
             app:contentPadding="16dp">
 
-            <TextView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Non-Root Setup (Android 13–15):\n1. Pick a video or image above and enable Virtual Camera.\n2. Open LSPatch Manager and patch your target app with this module embedded (or linked).\n3. Launch the patched app and grant it Camera permission."
-                android:textSize="13sp"
-                android:lineSpacingExtra="4dp" />
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Non-Root Setup (Android 13–15):\n1. Pick a video or image above and enable Virtual Camera.\n2. Open LSPatch Manager and patch your target app with this module embedded (or linked).\n3. Launch the patched app and grant it Camera permission."
+                    android:textSize="13sp"
+                    android:lineSpacingExtra="4dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnOpenLspatch"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Open / Download LSPatch Manager" />
+            </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
     </LinearLayout>
