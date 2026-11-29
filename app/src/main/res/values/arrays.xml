@@ -1,0 +1,5 @@
+<resources>
+    <string-array name="xposed_scope">
+        <!-- Users select target apps in LSPosed or embed via LSPatch -->
+    </string-array>
+</resources>
