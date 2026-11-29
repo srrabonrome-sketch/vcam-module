@@ -1,6 +1,7 @@
 package com.vcam.module
 
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.provider.OpenableColumns
@@ -51,6 +52,23 @@ class MainActivity : AppCompatActivity() {
 
         binding.btnPickImage.setOnClickListener {
             pickImageLauncher.launch(arrayOf("image/*"))
+        }
+
+        binding.btnOpenLspatch.setOnClickListener {
+            openLspatchOrDownload()
+        }
+    }
+
+    private fun openLspatchOrDownload() {
+        val launchIntent = packageManager.getLaunchIntentForPackage("org.lsposed.lspatch")
+        if (launchIntent != null) {
+            startActivity(launchIntent)
+        } else {
+            val browserIntent = Intent(
+                Intent.ACTION_VIEW,
+                Uri.parse("https://github.com/JingMatrix/LSPatch/releases")
+            )
+            startActivity(browserIntent)
         }
     }
 
