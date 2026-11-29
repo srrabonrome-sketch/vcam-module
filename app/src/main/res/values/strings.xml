@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">VCam Module</string>
+    <string name="xposed_description">Virtual camera module for replacing Camera1/Camera2 preview feeds with a local video or image (LSPosed / LSPatch).</string>
+</resources>
